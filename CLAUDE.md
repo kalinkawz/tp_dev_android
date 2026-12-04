@@ -35,6 +35,10 @@ Règles (une couche ne parle qu'à la couche juste en dessous) :
 
 1. **UI (Compose)** : affiche un état, remonte des événements. Aucun appel réseau, aucun DAO, aucune logique métier.
    Les écrans reçoivent `uiState` + des lambdas (`onFavoriteClick: (Id) -> Unit`) : state hoisting.
+   **Textes affichés** (libellés, titres, boutons, messages d'erreur, `contentDescription`) : toujours dans
+   `res/values/strings.xml`, lus avec `stringResource(R.string.xxx)` (convention vue en cours).
+   Le ViewModel ne manipule pas de `Context` : pour un message d'erreur, l'UiState porte un `@StringRes Int`
+   que l'écran traduit avec `stringResource(...)`.
 2. **ViewModel** : un par écran. Expose `val uiState: StateFlow<XUiState>` (via `MutableStateFlow` privé + `asStateFlow()`),
    reçoit des événements par des fonctions publiques (`onSearchChange(query)`, `onRetry()`).
    Lance les coroutines avec `viewModelScope`. Ne connaît ni HTTP ni SQL (slide « Repository »).
@@ -70,6 +74,7 @@ app/src/main/java/com.example.tp_dev_android/
     local/AppDatabase.kt, local/dao/, local/entity/
     prefs/SettingsDataStore.kt
   model/                        // modèles de l'app
+app/src/main/res/values/strings.xml   // tous les textes affichés
 app/src/test/                   // tests unitaires (ViewModel, Repository avec faux)
 ```
 
@@ -79,6 +84,7 @@ app/src/test/                   // tests unitaires (ViewModel, Repository avec f
 - Singleton global mutable (`object` avec `var`). État caché.
 - `runBlocking` ou appel réseau sur le thread UI.
 - `!!` : utiliser `?.`, `?:` ou un état d'erreur.
+- Texte affiché écrit en dur dans un composable (`Text("Réessayer")`) : il va dans `strings.xml` (convention du cours).
 - Dépendance ou API inventée, API dépréciée, mélange Compose / anciennes Views XML.
 - Versions de dépendances écrites en dur dans `build.gradle.kts` : elles vont dans `gradle/libs.versions.toml`.
 
