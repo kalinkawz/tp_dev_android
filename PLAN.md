@@ -36,7 +36,7 @@ Base : `app/src/main/java/com/example/tp_dev_android/`.
 - Risque : AGP 9.5 utilise le Kotlin intégré → vérifier la compatibilité KSP / plugin serialization avec Kotlin 2.2.10.
 - Tester : Sync Gradle dans Android Studio sans erreur ; l'app « Hello Android » se lance toujours.
 
-- [ ] **É2. Architecture vide + navigation** — `FightoryApplication` (déclarée dans le manifest) qui crée `di/AppContainer` (vide pour l'instant) ; `ui/navigation/AppNavHost.kt` + `Routes.kt` (routes typées, arguments `seanceId: Long`, `exerciceId: Int`) ; 7 écrans « placeholder » (`ui/connexion/ConnexionScreen.kt`, …) avec juste un titre ; barre du bas Séances · Prépa physique · Favoris ; textes dans `strings.xml`.
+- [x] **É2. Architecture vide + navigation** — `FightoryApplication` (déclarée dans le manifest) qui crée `di/AppContainer` (vide pour l'instant) ; `ui/navigation/AppNavHost.kt` + `Routes.kt` (routes typées, arguments `seanceId: Long`, `exerciceId: Int`) ; 7 écrans « placeholder » (`ui/connexion/ConnexionScreen.kt`, …) avec juste un titre ; barre du bas Séances · Prépa physique · Favoris ; textes dans `strings.xml`.
 - Tester : naviguer entre tous les écrans à la main (boutons temporaires), barre du bas visible uniquement après « Connexion », retour arrière cohérent, rotation OK. Lancer aussi un émulateur **tablette** dès maintenant.
 
 ### Bloc 2 — Room + comptes locaux (F1)

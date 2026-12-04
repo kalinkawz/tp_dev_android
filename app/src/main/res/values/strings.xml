@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">TP_dev_android</string>
+
+    <!-- Barre de navigation du bas -->
+    <string name="onglet_seances">Séances</string>
+    <string name="onglet_prepa">Prépa physique</string>
+    <string name="onglet_favoris">Favoris</string>
+
+    <!-- Titres des écrans -->
+    <string name="titre_connexion">Connexion</string>
+    <string name="titre_inscription">Inscription</string>
+    <string name="titre_seances">Mes séances</string>
+    <string name="titre_nouvelle_seance">Nouvelle séance</string>
+    <string name="titre_detail_seance">Séance n° %1$d</string>
+    <string name="titre_prepa">Prépa physique</string>
+    <string name="titre_favoris">Favoris</string>
+    <string name="titre_detail_exercice">Exercice n° %1$d</string>
+
+    <!-- Écrans provisoires (étape É2) : boutons temporaires pour tester la navigation -->
+    <string name="provisoire_info">Écran provisoire : le contenu arrive dans une prochaine étape.</string>
+    <string name="action_se_connecter">Se connecter (test)</string>
+    <string name="action_aller_inscription">Créer un compte</string>
+    <string name="action_creer_compte">Créer le compte (test)</string>
+    <string name="action_nouvelle_seance">Nouvelle séance</string>
+    <string name="action_ouvrir_seance">Ouvrir la séance n° %1$d (test)</string>
+    <string name="action_se_deconnecter">Se déconnecter</string>
+    <string name="action_enregistrer">Enregistrer (test)</string>
+    <string name="action_annuler">Annuler</string>
+    <string name="action_aller_prepa">Aller à la prépa physique</string>
+    <string name="action_ouvrir_exercice">Ouvrir l\'exercice n° %1$d (test)</string>
+    <string name="action_ajouter_a_seance">Ajouter à la séance n° %1$d (test)</string>
 </resources>

@@ -5,7 +5,9 @@
     <!-- Nécessaire pour appeler l'API wger (Retrofit) et charger les images (Coil) -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- android:name : classe Application qui crée l'AppContainer au démarrage -->
     <application
+        android:name=".FightoryApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"

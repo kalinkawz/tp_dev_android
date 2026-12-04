@@ -5,6 +5,24 @@ Architecture : MVVM + UDF (Compose → ViewModel → Repository → Retrofit / R
 
 <!-- entrées : la plus récente en haut -->
 
+## 2026-12-04 — É2 : architecture vide et navigation
+
+- **Objectif** : poser le squelette de l'app (Application + AppContainer) et pouvoir naviguer entre tous les écrans prévus par SPEC §4-§5.
+- **Fait** : `FightoryApplication` déclarée dans le manifest, qui crée un `AppContainer` vide ; routes typées (`Route.DetailSeance(seanceId: Long)`, `Route.DetailExercice(exerciceId: Int)`, …) ; un seul `NavHost` ; 8 écrans provisoires (titre + boutons temporaires) basés sur un gabarit commun `EcranProvisoire` ; barre du bas Séances · Prépa physique · Favoris cachée sur Connexion/Inscription ; connexion/inscription retirent Connexion de la pile ; déconnexion vide toute la pile ; les écrans de détail affichent l'id reçu par la route. `MainActivity` n'affiche plus « Hello Android » mais le `NavHost`.
+- **Fichiers** : FightoryApplication.kt, di/AppContainer.kt, ui/navigation/Routes.kt, ui/navigation/AppNavHost.kt, ui/navigation/BarreDuBas.kt, ui/components/EcranProvisoire.kt, ui/{connexion,inscription,seances,nouvelleseance,detailseance,prepa,favoris,detailexercice}/*Screen.kt, MainActivity.kt, AndroidManifest.xml, res/values/strings.xml, res/drawable/ic_seances.xml, ic_prepa.xml, ic_favoris.xml, PLAN.md, JOURNAL.md
+- **Décisions** :
+  - Routes **typées** (`@Serializable`, Navigation 2.10) plutôt que des chaînes `"detail/{id}"` : le compilateur vérifie le type des arguments ; regroupées dans une `sealed interface Route`.
+  - **8 destinations** et non 7 : la barre du bas a un onglet Favoris et l'É12 prévoit `ui/favoris/`, donc un écran Favoris provisoire dès maintenant.
+  - Écrans **sans NavController** : ils reçoivent des lambdas (state hoisting) ; toute la logique de navigation est dans `AppNavHost`.
+  - Onglets : comportement standard (`popUpTo(Mes séances) { saveState }`, `launchSingleTop`, `restoreState`) pour ne pas empiler les onglets à l'infini.
+  - Barre du bas visible sur tous les écrans connectés (pas seulement les 3 onglets), comme écrit dans PLAN.md.
+  - Icônes Material copiées en **vecteurs XML** (`list`, `fitness_center`, `star`), car material-icons n'est plus publiée (voir É1).
+  - Pas de ViewModel à cette étape (aucune donnée) ; ids de test fixes dans les écrans provisoires.
+- **Tests** : build ✅ (`assembleDebug`, sans avertissement) · tests unitaires ✅ (`testDebugUnitTest`, seulement le test d'exemple : aucun ViewModel à tester) · émulateur : à vérifier par Nico (téléphone + tablette)
+- **Problèmes rencontrés** : avertissement Kotlin « This annotation is currently applied to the value parameter only » sur `@StringRes val` / `@DrawableRes val` dans l'enum `Onglet` → cible précisée avec `@param:StringRes` / `@param:DrawableRes`.
+- **Part de l'IA** : Claude a écrit tous les fichiers. Nico doit relire et comprendre : (1) le rôle de la classe `Application` et de l'`AppContainer` ; (2) les routes typées et `toRoute()` pour lire un argument ; (3) les options `popUpTo` / `inclusive` / `saveState` / `launchSingleTop` dans `AppNavHost.kt` ; (4) le state hoisting (écrans qui reçoivent des lambdas).
+- **Prochaine étape** : É3 — base Room, comptes (hash + sel), session DataStore, `AuthRepository`.
+
 ## 2026-12-04 — É1 : dépendances du projet
 
 - **Objectif** : ajouter toutes les bibliothèques prévues par PLAN.md, avec des versions vérifiées et compatibles avec Kotlin 2.2.10.
