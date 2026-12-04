@@ -5,6 +5,17 @@ Architecture : MVVM + UDF (Compose → ViewModel → Repository → Retrofit / R
 
 <!-- entrées : la plus récente en haut -->
 
+## 2026-12-04 — Sujet validé et SPEC.md
+
+- **Objectif** : définir le sujet de l'app et le faire valider par l'enseignant.
+- **Fait** : sujet « Fightory » (carnet d'entraînement sports de combat + prépa physique via l'API wger + comptes utilisateurs locaux) présenté avec un diaporama et validé ; SPEC.md rédigé ; ligne « Lis SPEC.md avant toute tâche » ajoutée en tête de CLAUDE.md.
+- **Fichiers** : SPEC.md, CLAUDE.md, JOURNAL.md
+- **Décisions** : API wger (gratuite, sans clé) ; filtre « combat » fait par l'appli ; comptes stockés sur le téléphone (Room + mot de passe haché, session DataStore), pas de serveur ; 7 écrans ; bonus (minuteur, stats) seulement à la fin.
+- **Tests** : build non lancé (aucun code modifié) · tests unitaires non lancés · émulateur : sans objet
+- **Problèmes rencontrés** : endpoints wger exacts pas encore testés (à vérifier à la première étape API).
+- **Part de l'IA** : Claude a proposé les versions du sujet, fait le diaporama et rédigé SPEC.md. Nico doit relire SPEC.md en entier, surtout les sections 4 (écrans), 7 (Room) et 8 (erreurs).
+- **Prochaine étape** : mode Plan → PLAN.md (une étape par conversation).
+
 ## 2026-12-04 — Convention strings.xml dans CLAUDE.md
 
 - **Objectif** : imposer la convention du cours : tous les textes affichés vont dans `strings.xml`.

@@ -1,5 +1,7 @@
 # CLAUDE.md — Projet TP Android (Kotlin + Jetpack Compose)
 
+> **Lis SPEC.md avant toute tâche** (fiche du projet Fightory, validée par l'enseignant le 04/12/2026).
+
 ## Qui je suis et comment m'aider
 
 - Étudiant en 5e année, niveau **débutant** en Kotlin et Compose. Réponds **en français**.
