@@ -85,7 +85,13 @@ Au démarrage : si une session existe → Mes séances, sinon → Connexion.
 - Filtres : `?<champ>=<valeur>`, une seule valeur par champ.
 - Ce qu'elle apporte : tout le contenu du catalogue (nom, description, images, muscles, matériel, catégorie). Sans elle, la partie Prépa physique est vide.
 - **Le filtre « combat » est fait par l'appli** (wger n'a pas cette catégorie) : une liste fixe de catégories/muscles utiles (abdos/gainage, épaules, jambes, cardio, dos) définie dans le code.
-- **À vérifier à la première étape API du PLAN** (pas pu être testé depuis l'outil le 04/12) : endpoint exact à utiliser (`exerciseinfo/` qui regroupe traductions, images et muscles, ou `exercise/` + `exercise-translation/`), id de langue du français, format des images, temps de réponse.
+- **Vérifié le 04/12/2026** (requêtes réelles, détail dans PLAN.md) :
+  - endpoint **`exerciseinfo/`** (liste, filtres `?category=` / `?muscles=`) et **`exerciseinfo/{id}/`** (détail, 404 si inconnu) : regroupe catégorie, muscles, matériel, images et traductions ;
+  - langue : **français = 12**, anglais = 2 (≈ 73 % des exercices ont une traduction FR, tous ont l'anglais) ;
+  - images : URL absolues png/jpg/webp avec miniatures 200×200 et 400×400, mais seulement ≈ 25 % des exercices en ont ;
+  - descriptions en HTML (à nettoyer) ; temps de réponse 0,1–0,25 s pour 20 exercices (≈ 7 Ko par exercice) ;
+  - catégories retenues pour le filtre « combat » : Abs 10, Back 12, Cardio 15, Legs 9, Shoulders 13 (≈ 700 exercices).
+- **Recherche par nom** : l'endpoint `exercise/search/` de wger n'existe plus (404). Décision du 04/12 : le catalogue est chargé **par pages de 20** (bouton « Charger plus ») et mis en cache Room ; la recherche filtre **le cache Room** (elle ne trouve que les exercices déjà chargés).
 - Bibliothèques : **Retrofit** + **kotlinx.serialization** (JSON), **Coil** (images). Versions vérifiées avant ajout (règle CLAUDE.md).
 
 ## 7. Données locales

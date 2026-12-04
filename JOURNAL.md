@@ -5,6 +5,17 @@ Architecture : MVVM + UDF (Compose → ViewModel → Repository → Retrofit / R
 
 <!-- entrées : la plus récente en haut -->
 
+## 2026-12-04 — Vérification API wger + PLAN.md
+
+- **Objectif** : vérifier les endpoints wger marqués « à vérifier » dans SPEC.md et découper le projet en étapes de 1 à 2 h.
+- **Fait** : requêtes réelles sur l'API wger (langues, catégories, muscles, matériel, `exerciseinfo/`, détail, recherche) ; PLAN.md rédigé (14 étapes en 6 blocs + bonus) ; SPEC.md §6 mis à jour avec les résultats.
+- **Fichiers** : PLAN.md (nouveau), SPEC.md, JOURNAL.md
+- **Décisions** : endpoint `exerciseinfo/` seul (tout est dedans) ; français = id 12, repli anglais = id 2 ; pages de 20 (≈ 7 Ko/exercice) ; catégories combat 10/12/15/9/13 ; la recherche wger (`exercise/search/`) renvoie 404 → **recherche locale dans le cache Room** sur les exercices déjà chargés (choix de Nico, plus simple que tout télécharger).
+- **Tests** : build non lancé (aucun code modifié) · tests unitaires non lancés · émulateur : sans objet
+- **Problèmes rencontrés** : endpoint de recherche supprimé côté wger (voir Décisions) ; seulement ≈ 25 % des exercices ont une image → image de remplacement obligatoire.
+- **Part de l'IA** : Claude a interrogé l'API, proposé le découpage et rédigé PLAN.md. Nico doit relire PLAN.md (ordre et contenu des étapes) et le tableau « Résultats de la vérification wger ».
+- **Prochaine étape** : É1 — ajout des dépendances (versions vérifiées) dans `gradle/libs.versions.toml`.
+
 ## 2026-12-04 — Sujet validé et SPEC.md
 
 - **Objectif** : définir le sujet de l'app et le faire valider par l'enseignant.
