@@ -5,6 +5,21 @@ Architecture : MVVM + UDF (Compose → ViewModel → Repository → Retrofit / R
 
 <!-- entrées : la plus récente en haut -->
 
+## 2026-12-04 — É1 : dépendances du projet
+
+- **Objectif** : ajouter toutes les bibliothèques prévues par PLAN.md, avec des versions vérifiées et compatibles avec Kotlin 2.2.10.
+- **Fait** : versions, bibliothèques et plugins déclarés dans le catalogue ; plugins `kotlin.serialization` et `ksp` appliqués ; dépendances ajoutées dans `app/build.gradle.kts` ; permission INTERNET dans le manifest. Aucun code Kotlin modifié.
+- **Fichiers** : gradle/libs.versions.toml, build.gradle.kts, app/build.gradle.kts, app/src/main/AndroidManifest.xml, JOURNAL.md
+- **Décisions** :
+  - Versions lues dans les métadonnées officielles (Google Maven, Maven Central), car Context7 n'est pas connecté : Navigation Compose 2.10.2, lifecycle-viewmodel-compose 2.11.1 (même version que lifecycle-runtime déjà présent), Room 2.8.5 (+ room-ktx, room-compiler via KSP 2.3.15), DataStore Preferences 1.3.0, Retrofit 3.0.0 + converter-kotlinx-serialization 3.0.0, OkHttp 5.5.1, kotlinx-serialization-json 1.11.0, Coil 3.4.0 (compose + network-okhttp), kotlinx-coroutines-test 1.11.0.
+  - **On garde Kotlin 2.2.10** : ce compilateur ne lit que les bibliothèques compilées avec Kotlin ≤ 2.3. On a donc pris la dernière version compatible quand la plus récente exige Kotlin 2.4 : Coil 3.4.0 (et non 3.6.3) et kotlinx-serialization 1.11.0 (et non 1.13.0). Passer à Kotlin 2.4+ reste possible plus tard (à noter ici si on le fait).
+  - Plugin serialization = même version que Kotlin (obligatoire, c'est un plugin du compilateur).
+  - **material-icons non ajouté** : la bibliothèque n'est plus publiée (bloquée en 1.7.8, alors que Compose est bien plus récent). On importera les quelques icônes nécessaires (barre du bas, étoile…) en vecteurs XML à l'É2, comme recommandé par Google.
+- **Tests** : build ✅ (`assembleDebug`, tâche `kspDebugKotlin` exécutée) · tests unitaires ✅ (`testDebugUnitTest`, seulement le test d'exemple) · émulateur : « Hello Android! » toujours affiché (vu par Nico)
+- **Problèmes rencontrés** : `Timeout waiting to lock checksums cache … in use by another process`. Le démon Gradle d'Android Studio (lancé pendant la sync) garde le verrou du dossier `.gradle`, même une fois Android Studio fermé. Solution : `.\gradlew.bat --stop` (arrête tous les démons) ou redémarrer Android Studio, puis relancer le build. Ensuite, Android Studio soulignait `libs.plugins.ksp` en rouge (« Unresolved reference 'ksp' ») alors que le build en ligne de commande passait : l'éditeur n'avait pas régénéré les accesseurs `libs` → **File › Sync Project with Gradle Files** corrige l'affichage.
+- **Part de l'IA** : Claude a vérifié les versions et leur compatibilité Kotlin, puis modifié les 4 fichiers Gradle/manifest. Nico doit relire : (1) le rôle d'un catalogue de versions (`libs.versions.toml`) ; (2) ce que fait KSP (générer le code de Room) ; (3) pourquoi la version de Kotlin limite la version des bibliothèques.
+- **Prochaine étape** : É2 — architecture vide et navigation.
+
 ## 2026-12-04 — Vérification API wger + PLAN.md
 
 - **Objectif** : vérifier les endpoints wger marqués « à vérifier » dans SPEC.md et découper le projet en étapes de 1 à 2 h.

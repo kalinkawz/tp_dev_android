@@ -31,7 +31,7 @@ Base : `app/src/main/java/com/example/tp_dev_android/`.
 
 ### Bloc 1 — Squelette
 
-- [ ] **É1. Dépendances** — Ajouter, versions vérifiées sur la doc officielle (Context7 non connecté pour l'instant) et notées dans `gradle/libs.versions.toml` : Navigation Compose, lifecycle-viewmodel-compose, Room (+ plugin **KSP**), DataStore Preferences, Retrofit + convertisseur kotlinx.serialization, OkHttp, plugin kotlinx.serialization, Coil 3 (+ réseau), material-icons, kotlinx-coroutines-test.
+- [x] **É1. Dépendances** — Ajouter, versions vérifiées sur la doc officielle (Context7 non connecté pour l'instant) et notées dans `gradle/libs.versions.toml` : Navigation Compose, lifecycle-viewmodel-compose, Room (+ plugin **KSP**), DataStore Preferences, Retrofit + convertisseur kotlinx.serialization, OkHttp, plugin kotlinx.serialization, Coil 3 (+ réseau), material-icons, kotlinx-coroutines-test.
 - Fichiers : `gradle/libs.versions.toml`, `build.gradle.kts`, `app/build.gradle.kts`, `AndroidManifest.xml` (permission INTERNET).
 - Risque : AGP 9.5 utilise le Kotlin intégré → vérifier la compatibilité KSP / plugin serialization avec Kotlin 2.2.10.
 - Tester : Sync Gradle dans Android Studio sans erreur ; l'app « Hello Android » se lance toujours.
